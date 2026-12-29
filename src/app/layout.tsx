@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     apple: '/logo.png',
   },
-  metadataBase: new URL('https://deepanshub-portfolio.vercel.app'),
+  metadataBase: new URL('https://thetechguy.co.in'),
   keywords: [
     'DevOps Engineer',
     'Cloud Infrastructure',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://deepanshub-portfolio.vercel.app',
+    url: 'https://thetechguy.co.in',
     title: 'Deepanshu Bhardwaj | DevOps Engineer',
     description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization.',
     siteName: 'Deepanshu Bhardwaj Portfolio',
@@ -72,7 +72,7 @@ const jsonLd = {
   name: 'Deepanshu Bhardwaj',
   jobTitle: 'DevOps Engineer',
   description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization.',
-  url: 'https://deepanshub-portfolio.vercel.app',
+  url: 'https://thetechguy.co.in',
   sameAs: [
     'https://github.com/deepanshub9',
     'https://linkedin.com/in/deepanshub',
