@@ -6,7 +6,7 @@ This is a production-ready DevOps portfolio that showcases your skills through i
 
 ## 📋 Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 26.x and npm
 - Git
 - GitHub account
 - Vercel account (for deployment)
@@ -180,7 +180,7 @@ npm start
 ### Option 3: Docker Deployment
 
 ```dockerfile
-FROM node:18-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --only=production
