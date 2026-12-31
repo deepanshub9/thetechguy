@@ -79,12 +79,13 @@ export function ProjectsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
+          <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">Hands-on portfolio</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Featured Projects
+            Selected Engineering Work
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Azure-first platform work, secure infrastructure, and delivery patterns
-            shaped by real enterprise and banking environments.
+            Practical work across cloud infrastructure, secure delivery, automation, and operations.
+            Architecture exercises are labeled separately from implemented projects.
           </p>
         </motion.div>
 

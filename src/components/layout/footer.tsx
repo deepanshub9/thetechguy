@@ -5,13 +5,18 @@ import { Github, Linkedin, Mail, Twitter } from 'lucide-react'
 import { socialLinks, navigation as navItems, personalInfo } from '@/lib/constants'
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  const portfolioYear = 2027
 
   const iconMap = { Github, Linkedin, Twitter, Mail }
   const quickLinks = navItems.slice(1) // Remove 'Home' from quick links
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
+
+    if (href.startsWith('/')) {
+      window.location.assign(href)
+      return
+    }
     
     const element = document.querySelector(href)
     if (element) {
@@ -23,6 +28,8 @@ export function Footer() {
         top: offsetPosition,
         behavior: 'smooth'
       })
+    } else {
+      window.location.assign(`/${href}`)
     }
   }
 
@@ -34,9 +41,7 @@ export function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-foreground">{personalInfo.name}</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Cloud Engineer passionate about automating infrastructure, 
-              streamlining delivery pipelines, and building scalable cloud solutions 
-              with DevSecOps best practices.
+              Cloud, platform, and reliability engineering through hands-on work and system design practice.
             </p>
             <div className="flex space-x-4">
               {socialLinks.map((link) => {
@@ -81,7 +86,7 @@ export function Footer() {
             <div className="space-y-2 text-sm text-muted-foreground">
               <p>{personalInfo.email}</p>
               <p>{personalInfo.location}</p>
-              <p>Available for opportunities</p>
+              <p>Open to thoughtful conversations</p>
             </div>
           </div>
         </div>
@@ -89,7 +94,7 @@ export function Footer() {
         <div className="mt-8 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-muted-foreground text-sm">
-              © {currentYear} {personalInfo.name}. All rights reserved.
+              &copy; {portfolioYear} {personalInfo.name}. All rights reserved.
             </p>
             <div className="flex items-center space-x-6 text-sm text-muted-foreground">
               <Link href="/privacy" className="hover:text-foreground transition-colors">

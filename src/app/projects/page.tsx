@@ -11,7 +11,7 @@ export default function ProjectsPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const projectsPerPage = 4
 
-  const allProjects = [
+  const allProjects = useMemo(() => [
     {
       title: 'Azure Secure Infrastructure',
       description: 'Azure-focused cloud foundation with private networking, secure workload placement, and delivery patterns for regulated environments.',
@@ -122,7 +122,7 @@ export default function ProjectsPage() {
       category: 'AWS',
       featured: false
     }
-  ]
+  ], [])
 
   const categories = ['All', 'Azure', 'AWS']
 
@@ -166,10 +166,11 @@ export default function ProjectsPage() {
           </Link>
 
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-foreground mb-4">All Projects</h1>
+            <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">Hands-on portfolio</p>
+            <h1 className="text-4xl font-bold text-foreground mb-4">Selected Engineering Work</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A portfolio shaped around Azure and AWS platform engineering, with a smaller
-              set of DevOps and learning projects for context.
+              Implemented projects and learning repositories across Azure, AWS, infrastructure as code,
+              CI/CD, containers, and operations. Design studies are documented separately.
             </p>
           </div>
 

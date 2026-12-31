@@ -25,6 +25,11 @@ export function Navigation() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
     e.preventDefault()
     setIsOpen(false)
+
+    if (href.startsWith('/')) {
+      router.push(href)
+      return
+    }
     
     // If we're not on the home page, navigate to home first
     if (pathname !== '/') {
@@ -71,14 +76,14 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center space-x-4">
             {navItems.map((item) => (
               <button
                 key={item.name}
                 onClick={(e) => {
                   handleNavClick(e, item.href)
                 }}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200 text-sm font-medium cursor-pointer"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-200 text-xs 2xl:text-sm font-medium cursor-pointer"
               >
                 {item.name}
               </button>
@@ -86,7 +91,7 @@ export function Navigation() {
           </div>
 
           {/* Social Links & Theme Toggle */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden xl:flex items-center space-x-3">
             {socialLinks.map((link) => {
               const Icon = iconMap[link.icon as keyof typeof iconMap]
               return (
@@ -115,7 +120,7 @@ export function Navigation() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="xl:hidden flex items-center space-x-2">
             {mounted && (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -144,7 +149,7 @@ export function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-md"
+            className="xl:hidden border-t border-border bg-background/95 backdrop-blur-md"
           >
             <div className="px-4 py-6 space-y-4">
               {navItems.map((item) => (

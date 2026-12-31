@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ExternalLink, Calendar, Clock, Heart } from 'lucide-react'
 import { useState } from 'react'
-import { personalInfo } from '@/lib/constants'
 
 export function BlogsSection() {
   const [blogs] = useState([
@@ -65,7 +64,7 @@ export function BlogsSection() {
             Latest Blog Posts
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Sharing insights on DevOps, Cloud Infrastructure, and Software Engineering best practices
+            Notes from building with cloud platforms, delivery pipelines, and infrastructure.
           </p>
         </motion.div>
 

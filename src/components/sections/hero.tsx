@@ -1,136 +1,70 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
-import { personalInfo } from '@/lib/constants'
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, Github, Linkedin } from 'lucide-react'
+import { personalInfo, socialLinks } from '@/lib/constants'
 
 export function HeroSection() {
-  const roleVariants = ['DevOps', 'Cloud', 'SRE']
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setRoleIndex((current) => (current + 1) % roleVariants.length)
-    }, 1800)
-
-    return () => window.clearInterval(interval)
-  }, [])
-
-  const scrollToNext = () => {
-    window.scrollTo({
-      top: window.innerHeight,
-      behavior: 'smooth'
-    })
-  }
+  const linkedin = socialLinks.find((link) => link.name === 'LinkedIn')
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-primary/5 blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-blue-500/5 blur-3xl"></div>
+    <section id="hero" className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-gradient-to-br from-background via-background to-muted/30">
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+        <div className="absolute -right-36 -top-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+        <div className="absolute -bottom-48 -left-32 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] [background-size:48px_48px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-8"
+          transition={{ duration: 0.7 }}
+          className="max-w-4xl"
         >
-          {/* Status Badge */}
-          {/* Status badge removed as requested */}
-
-          {/* Main Heading */}
-          <div className="space-y-4">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-bold text-foreground"
-            >
-              {personalInfo.name}
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xl sm:text-2xl lg:text-3xl text-muted-foreground font-medium"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-5 py-2 shadow-sm">
-                <span className="relative inline-flex min-w-[6ch] justify-center overflow-hidden font-semibold text-foreground">
-                  <motion.span
-                    key={roleVariants[roleIndex]}
-                    initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
-                    className="bg-gradient-to-r from-primary via-sky-500 to-cyan-400 bg-clip-text text-transparent"
-                  >
-                    {roleVariants[roleIndex]}
-                  </motion.span>
-                </span>
-                <span className="text-muted-foreground">Engineer</span>
-              </span>
-              <span className="text-muted-foreground/80">| Cloud Enthusiast | Open Source Contributor</span>
-            </motion.p>
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            2027 focus · Platform engineering · SRE · System design
           </div>
 
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed"
-          >
-            I don&apos;t just build secure systems — I CONQUER them. <br />
-             Passionate about building and securing systems 
-            the right way from CI/CD pipelines to cloud deployments. I believe in shift-left security, 
-            automation, and continuous learning to stay ahead of modern threats.
-          </motion.p>
+          <p className="mb-4 font-mono text-sm uppercase tracking-[0.22em] text-primary">
+            Cloud · Reliability · Architecture
+          </p>
+          <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            {personalInfo.name}
+          </h1>
+          <h2 className="mt-5 max-w-3xl text-2xl font-semibold leading-tight text-foreground sm:text-3xl lg:text-4xl">
+            Cloud and platform engineering, with reliability in mind.
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            I currently work at Cisco. In my hands-on projects, I focus on making infrastructure
+            repeatable, releases safer, and systems easier to operate. I&apos;m also building my
+            system-design skills and sharing what I learn along the way.
+          </p>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6"
-          >
-            <button
-              onClick={() => {
-                const element = document.querySelector('#projects')
-                if (element) {
-                  const offset = 80
-                  const elementPosition = element.getBoundingClientRect().top
-                  const offsetPosition = elementPosition + window.pageYOffset - offset
-                  window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
-                }
-              }}
-              className="inline-flex items-center space-x-2 bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 transition-colors duration-200 shadow-lg hover:shadow-xl"
-            >
-              <span>View My Projects</span>
-            </button>
-          </motion.div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/projects/" className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-lg transition hover:bg-primary/90">
+              Explore hands-on work <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/architecture/" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background/70 px-6 py-3 font-semibold text-foreground transition hover:border-primary/40">
+              Architecture practice <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-
+          <div className="mt-8 flex items-center gap-5 text-muted-foreground">
+            <a href={personalInfo.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="transition hover:text-foreground">
+              <Github className="h-5 w-5" />
+            </a>
+            {linkedin && <a href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition hover:text-foreground"><Linkedin className="h-5 w-5" /></a>}
+            <span className="h-4 border-l border-border" />
+            <span className="text-sm">Dublin, Ireland</span>
+          </div>
         </motion.div>
 
-        {/* Scroll Indicator */}
-        <motion.button
-          onClick={scrollToNext}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-foreground transition-colors duration-200"
-          aria-label="Scroll to next section"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <ChevronDown className="w-6 h-6" />
-          </motion.div>
-        </motion.button>
+        <a href="#about" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground sm:flex">
+          Scroll to explore <ArrowDown className="h-4 w-4" />
+        </a>
       </div>
     </section>
   )

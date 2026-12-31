@@ -1,157 +1,91 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Cloud, Settings, Container, BarChart3, Code, Shield } from 'lucide-react'
+import { Cloud, Workflow, Activity, Shield, Network, Compass } from 'lucide-react'
+
+const groups = [
+  {
+    icon: Cloud,
+    title: 'Cloud & infrastructure',
+    label: 'Hands-on portfolio',
+    description: 'Provisioning, networking, and operating cloud environments.',
+    items: ['Microsoft Azure', 'AWS', 'Terraform', 'Linux', 'Cloud networking'],
+  },
+  {
+    icon: Workflow,
+    title: 'Delivery & platform',
+    label: 'Hands-on portfolio',
+    description: 'Repeatable builds and delivery workflows for application teams.',
+    items: ['GitHub Actions', 'Jenkins', 'Docker', 'Kubernetes', 'Helm', 'Argo CD'],
+  },
+  {
+    icon: Activity,
+    title: 'Reliability & operations',
+    label: 'Practice and implementation',
+    description: 'Making system health observable and recovery part of the design.',
+    items: ['Prometheus', 'Grafana', 'Alerting', 'Incident response', 'Recovery planning'],
+  },
+  {
+    icon: Shield,
+    title: 'Security & governance',
+    label: 'Practice and implementation',
+    description: 'Applying controls throughout infrastructure and delivery workflows.',
+    items: ['Least privilege', 'Secrets management', 'Image scanning', 'Policy checks', 'Private networking'],
+  },
+  {
+    icon: Network,
+    title: 'Network operations',
+    label: 'Current role focus',
+    description: 'Getting familiar with orchestration and configuration consistency across network environments.',
+    items: ['Cisco NSO', 'SD-WAN', 'Data-center networking', 'Configuration consistency'],
+  },
+  {
+    icon: Network,
+    title: 'Distributed systems',
+    label: 'Design study',
+    description: 'Reasoning about communication, state, load, and partial failure.',
+    items: ['Event-driven design', 'Consistency', 'Idempotency', 'Retries & backoff', 'Queues & streams'],
+  },
+  {
+    icon: Compass,
+    title: 'Architecture & scale',
+    label: 'Design study',
+    description: 'Comparing options against reliability, security, cost, and operability.',
+    items: ['Capacity planning', 'Caching', 'Rate limiting', 'SLOs & error budgets', 'Disaster recovery'],
+  },
+]
 
 export function SkillsSection() {
-  const skillCategories = [
-    {
-      icon: Cloud,
-      title: 'Cloud & Platforms',
-      description: 'Multi-cloud architecture and serverless solutions',
-      skills: [
-        { name: 'AWS', level: 95, color: 'bg-orange-500' },
-        { name: 'Azure', level: 85, color: 'bg-blue-500' },
-        { name: 'GCP', level: 75, color: 'bg-green-500' },
-        { name: 'Vercel', level: 90, color: 'bg-black' },
-      ]
-    },
-    {
-      icon: Settings,
-      title: 'CI/CD & Automation',
-      description: 'Pipeline orchestration and workflow automation',
-      skills: [
-        { name: 'GitHub Actions', level: 95, color: 'bg-gray-800' },
-        { name: 'Jenkins', level: 85, color: 'bg-blue-600' },
-        { name: 'GitLab CI', level: 80, color: 'bg-orange-600' },
-        { name: 'CircleCI', level: 75, color: 'bg-green-600' },
-      ]
-    },
-    {
-      icon: Container,
-      title: 'Containers & Orchestration',
-      description: 'Containerization and scalable deployments',
-      skills: [
-        { name: 'Docker', level: 95, color: 'bg-blue-500' },
-        { name: 'Kubernetes', level: 90, color: 'bg-blue-600' },
-        { name: 'Helm', level: 85, color: 'bg-navy-600' },
-        { name: 'Docker Compose', level: 90, color: 'bg-blue-400' },
-      ]
-    },
-    {
-      icon: BarChart3,
-      title: 'Monitoring & Observability',
-      description: 'Performance tracking and incident response',
-      skills: [
-        { name: 'Prometheus', level: 85, color: 'bg-orange-500' },
-        { name: 'Grafana', level: 90, color: 'bg-orange-600' },
-        { name: 'ELK Stack', level: 80, color: 'bg-yellow-500' },
-        { name: 'Datadog', level: 85, color: 'bg-purple-600' },
-      ]
-    },
-    {
-      icon: Code,
-      title: 'IaC & Config Management',
-      description: 'Infrastructure automation and version control',
-      skills: [
-        { name: 'Terraform', level: 95, color: 'bg-purple-600' },
-        { name: 'Ansible', level: 85, color: 'bg-red-600' },
-        { name: 'CloudFormation', level: 80, color: 'bg-orange-500' },
-        { name: 'Pulumi', level: 75, color: 'bg-purple-500' },
-      ]
-    },
-    {
-      icon: Shield,
-      title: 'Security & Compliance',
-      description: 'DevSecOps practices and security automation',
-      skills: [
-        { name: 'OWASP', level: 85, color: 'bg-red-600' },
-        { name: 'Vault', level: 80, color: 'bg-blue-700' },
-        { name: 'SonarQube', level: 85, color: 'bg-blue-500' },
-        { name: 'Snyk', level: 80, color: 'bg-purple-600' },
-      ]
-    },
-  ]
-
   return (
-    <section id="skills" className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Technical Proficiency
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive expertise across the DevOps toolchain, 
-            from infrastructure provisioning to production monitoring.
+    <section id="skills" className="bg-background py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
+          <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">What I work with and what I&apos;m learning</p>
+          <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">The tools I use, and the ideas I&apos;m exploring next.</h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            I&apos;ve grouped hands-on portfolio work separately from the design topics I&apos;m developing through
+            architecture exercises, so you can see where I&apos;ve built and where I&apos;m learning.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, categoryIndex) => {
-            const Icon = category.icon
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {groups.map((group, index) => {
+            const Icon = group.icon
             return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: categoryIndex * 0.1, duration: 0.8 }}
-                viewport={{ once: true }}
-                className="bg-muted/30 border border-border rounded-lg p-6 hover:bg-muted/50 transition-colors duration-200"
-              >
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="p-2 bg-primary/10 rounded-lg">
-                    <Icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {category.title}
-                    </h3>
-                  </div>
+              <motion.article key={group.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06, duration: 0.5 }} viewport={{ once: true }} className="rounded-xl border border-border bg-muted/20 p-6 transition hover:border-primary/30 hover:bg-muted/30">
+                <div className="mb-5 flex items-start justify-between gap-4">
+                  <div className="inline-flex rounded-lg bg-primary/10 p-3 text-primary"><Icon className="h-5 w-5" /></div>
+                  <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground">{group.label}</span>
                 </div>
-                
-                <p className="text-sm text-muted-foreground mb-6">
-                  {category.description}
-                </p>
-
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div key={skill.name} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium text-foreground">
-                          {skill.name}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="h-2 bg-muted rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          transition={{ 
-                            delay: categoryIndex * 0.1 + skillIndex * 0.1, 
-                            duration: 1,
-                            ease: 'easeOut'
-                          }}
-                          viewport={{ once: true }}
-                          className={`h-full ${skill.color} rounded-full`}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                <h3 className="mb-2 text-xl font-semibold text-foreground">{group.title}</h3>
+                <p className="mb-5 min-h-10 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => <span key={item} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground">{item}</span>)}
                 </div>
-              </motion.div>
+              </motion.article>
             )
           })}
         </div>
-
-
       </div>
     </section>
   )

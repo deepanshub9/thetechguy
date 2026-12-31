@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Navigation } from '@/components/layout/navigation'
@@ -7,14 +6,12 @@ import { Footer } from '@/components/layout/footer'
 import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@vercel/analytics/react'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
   title: {
-    default: 'Deepanshu Bhardwaj | DevOps Engineer',
+    default: 'Deepanshu Bhardwaj | Cloud, Platform & SRE Engineer',
     template: '%s | Deepanshu Bhardwaj'
   },
-  description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization. Building scalable, reliable systems.',
+  description: 'Cloud, platform, and reliability engineering portfolio: hands-on infrastructure and delivery work, plus system design practice for distributed systems.',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
@@ -22,6 +19,13 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://thetechguy.co.in'),
   keywords: [
+    'Platform Engineer',
+    'Site Reliability Engineering',
+    'Distributed Systems',
+    'System Design',
+    'Cisco NSO',
+    'SD-WAN',
+    'Data Center Networking',
     'DevOps Engineer',
     'Cloud Infrastructure',
     'CI/CD',
@@ -37,20 +41,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://thetechguy.co.in',
-    title: 'Deepanshu Bhardwaj | DevOps Engineer',
-    description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization.',
+    title: 'Deepanshu Bhardwaj | Cloud, Platform & SRE Engineer',
+    description: 'Hands-on cloud infrastructure and delivery work, with system design practice for reliable distributed systems.',
     siteName: 'Deepanshu Bhardwaj Portfolio',
-    images: [{
-      url: '/og-image.jpg',
-      width: 1200,
-      height: 630,
-    }],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Deepanshu Bhardwaj | DevOps Engineer',
-    description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization.',
-    images: ['/og-image.jpg'],
+    card: 'summary',
+    title: 'Deepanshu Bhardwaj | Cloud, Platform & SRE Engineer',
+    description: 'Cloud, platform, and reliability engineering portfolio with hands-on infrastructure work and system design practice.',
     creator: '@realthetechguy',
   },
   robots: {
@@ -70,8 +68,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Deepanshu Bhardwaj',
-  jobTitle: 'DevOps Engineer',
-  description: 'DevOps Engineer specializing in cloud infrastructure, CI/CD automation, and containerization.',
+  description: 'Cloud infrastructure, platform engineering, reliability, and system design.',
   url: 'https://thetechguy.co.in',
   sameAs: [
     'https://github.com/deepanshub9',
@@ -80,7 +77,7 @@ const jsonLd = {
   ],
   worksFor: {
     '@type': 'Organization',
-    name: 'Freelance',
+    name: 'Cisco',
   },
   knowsAbout: [
     'DevOps',
@@ -91,6 +88,9 @@ const jsonLd = {
     'Infrastructure as Code',
     'AWS',
     'Terraform',
+    'Distributed Systems',
+    'Platform Engineering',
+    'Site Reliability Engineering',
   ],
 }
 
@@ -107,7 +107,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} min-h-screen bg-background antialiased`}>
+      <body className="min-h-screen bg-background antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

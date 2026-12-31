@@ -30,7 +30,7 @@ export default function BlogsPage() {
       readingTime: 15,
       publicReactions: 5,
       coverImage: null,
-      featured: true
+      featured: false
     },
     {
       id: 3,
@@ -42,7 +42,7 @@ export default function BlogsPage() {
       readingTime: 10,
       publicReactions: 6,
       coverImage: null,
-      featured: true
+      featured: false
     }
   ])
 

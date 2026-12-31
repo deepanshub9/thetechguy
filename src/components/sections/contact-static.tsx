@@ -69,8 +69,8 @@ export function ContactSection() {
             Get In Touch
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to discuss your next project or explore opportunities? 
-            I&apos;d love to hear from you. Let&apos;s build something amazing together.
+            Have a question about one of my projects, or want to talk about cloud and reliability
+            engineering? Send me a note. I&apos;m always glad to compare ideas.
           </p>
         </motion.div>
 
@@ -88,8 +88,8 @@ export function ContactSection() {
                 Let&apos;s Connect
               </h3>
               <p className="text-muted-foreground mb-8">
-                Whether you&apos;re looking to scale your infrastructure, implement DevOps best practices, 
-                or build cloud-native solutions, I&apos;m here to help turn your vision into reality.
+                I enjoy conversations about making infrastructure easier to change, systems easier to
+                understand, and releases safer for the people who depend on them.
               </p>
             </div>
 
