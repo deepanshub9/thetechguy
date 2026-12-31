@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { Network, Cloud } from 'lucide-react'
 
 const roles = [
@@ -26,17 +23,17 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="bg-background py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-10 max-w-3xl">
+        <div className="mb-10 max-w-3xl animate-fade-in">
           <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">Experience</p>
           <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">A short view of my path so far.</h2>
           <p className="text-lg leading-relaxed text-muted-foreground">I recently moved from cloud and DevOps work into network engineering. Here&apos;s what I&apos;m focused on now and where I&apos;ve been building experience.</p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          {roles.map((role, index) => {
+          {roles.map((role) => {
             const Icon = role.icon
             return (
-              <motion.article key={role.company} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08, duration: 0.45 }} viewport={{ once: true }} className="rounded-2xl border border-border bg-muted/20 p-6 sm:p-8">
+              <article key={role.company} className="rounded-2xl border border-border bg-muted/20 p-6 transition duration-200 hover:border-primary/30 sm:p-8">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                   <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${role.current ? 'border-primary/25 bg-primary/5 text-primary' : 'border-border bg-background text-muted-foreground'}`}>
                     <span className={`h-2 w-2 rounded-full ${role.current ? 'bg-emerald-500' : 'bg-muted-foreground/50'}`} />
@@ -52,7 +49,7 @@ export function ExperienceSection() {
                   </div>
                 </div>
                 <p className="mt-5 max-w-prose text-base leading-7 text-muted-foreground">{role.detail}</p>
-              </motion.article>
+              </article>
             )
           })}
         </div>
@@ -60,3 +57,4 @@ export function ExperienceSection() {
     </section>
   )
 }
+

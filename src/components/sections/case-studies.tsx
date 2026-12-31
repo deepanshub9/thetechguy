@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -29,7 +26,7 @@ export function CaseStudiesSection() {
   return (
     <section id="case-studies" className="bg-muted/30 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} viewport={{ once: true }} className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex animate-fade-in flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">Architecture case studies</p>
             <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">Three designs, with the trade-offs out in the open.</h2>
@@ -38,21 +35,22 @@ export function CaseStudiesSection() {
           <Link href="/case-studies/" className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary transition hover:text-primary/80">
             Read the case studies <ArrowRight className="h-4 w-4" />
           </Link>
-        </motion.div>
+        </div>
 
         <div className="grid gap-4 lg:grid-cols-3">
-          {studies.map((study, index) => (
-            <motion.article key={study.number} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07, duration: 0.45 }} viewport={{ once: true }} className="rounded-xl border border-border bg-background p-6 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30">
+          {studies.map((study) => (
+            <article key={study.number} className="rounded-xl border border-border bg-background p-6 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30">
               <p className="mb-5 font-mono text-sm text-primary">CASE {study.number} · DESIGN STUDY</p>
               <h3 className="mb-3 text-xl font-semibold text-foreground">{study.title}</h3>
               <p className="mb-6 text-sm leading-6 text-muted-foreground">{study.description}</p>
               <Link href={`/case-studies/#${study.anchor}`} className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition hover:text-primary">
                 See design decisions <ArrowRight className="h-4 w-4" />
               </Link>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
     </section>
   )
 }
+

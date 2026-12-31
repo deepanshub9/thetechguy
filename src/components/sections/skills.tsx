@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { Cloud, Workflow, Activity, Shield, Network, Compass } from 'lucide-react'
 
 const groups = [
@@ -59,20 +56,20 @@ export function SkillsSection() {
   return (
     <section id="skills" className="bg-background py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
+        <div className="mb-14 max-w-3xl animate-fade-in">
           <p className="mb-3 font-mono text-sm uppercase tracking-widest text-primary">What I work with and what I&apos;m learning</p>
           <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">The tools I use, and the ideas I&apos;m exploring next.</h2>
           <p className="text-lg leading-relaxed text-muted-foreground">
             I&apos;ve grouped hands-on portfolio work separately from the design topics I&apos;m developing through
             architecture exercises, so you can see where I&apos;ve built and where I&apos;m learning.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {groups.map((group, index) => {
+          {groups.map((group) => {
             const Icon = group.icon
             return (
-              <motion.article key={group.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06, duration: 0.5 }} viewport={{ once: true }} className="rounded-xl border border-border bg-muted/20 p-6 transition hover:border-primary/30 hover:bg-muted/30">
+              <article key={group.title} className="rounded-xl border border-border bg-muted/20 p-6 transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-muted/30">
                 <div className="mb-5 flex items-start justify-between gap-4">
                   <div className="inline-flex rounded-lg bg-primary/10 p-3 text-primary"><Icon className="h-5 w-5" /></div>
                   <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground">{group.label}</span>
@@ -82,7 +79,7 @@ export function SkillsSection() {
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => <span key={item} className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground">{item}</span>)}
                 </div>
-              </motion.article>
+              </article>
             )
           })}
         </div>
@@ -90,3 +87,4 @@ export function SkillsSection() {
     </section>
   )
 }
+

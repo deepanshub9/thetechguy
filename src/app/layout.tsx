@@ -3,7 +3,6 @@ import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Navigation } from '@/components/layout/navigation'
 import { Footer } from '@/components/layout/footer'
-import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@vercel/analytics/react'
 
 export const metadata: Metadata = {
@@ -121,13 +120,6 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
-          <Toaster
-            position="bottom-right"
-            toastOptions={{
-              duration: 4000,
-              className: 'dark:bg-gray-800 dark:text-white',
-            }}
-          />
           <Analytics />
         </ThemeProvider>
       </body>

@@ -24,12 +24,10 @@ export const personalInfo = {
 
 export const navigation = [
   { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Case studies", href: "/case-studies/" },
-  { name: "Architecture", href: "/architecture/" },
-  { name: "Blogs", href: "#blogs" },
+  { name: "Writing", href: "#blogs" },
   { name: "Contact", href: "#contact" },
 ];
